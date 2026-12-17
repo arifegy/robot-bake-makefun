@@ -49,6 +49,9 @@ def read_png_dimensions(path: Path) -> tuple[int, int]:
     chunk_type = header[12:16]
     if chunk_type != b"IHDR":
         raise ValueError(f"first PNG chunk is {chunk_type!r}, expected IHDR")
+    ihdr_length = struct.unpack(">I", header[8:12])[0]
+    if ihdr_length != 13:
+        raise ValueError(f"IHDR chunk length is {ihdr_length}, expected 13")
     width, height = struct.unpack(">II", header[16:24])
     return width, height
 
